@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FlowPay Screens</title>
+<style>
+  :root{
+    --ink:#0F1115;
+    --ink-soft:#4A5160;
+    --paper:#FAFAF8;
+    --card:#FFFFFF;
+    --line:#E6E4DD;
+    --teal:#0E6B5C;
+    --teal-deep:#0A4F44;
+    --teal-soft:#E3F2EE;
+    --amber:#C8762A;
+    --amber-soft:#FBEEE0;
+    --rose:#B5483D;
+    --rose-soft:#F8E9E7;
+    --blue:#2C5F8A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#EAE8E1;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    padding:40px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(5,360px);
+    gap:30px;
+  }
+  .phone{
+    width:360px;
+    height:760px;
+    background:var(--paper);
+    border-radius:36px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 12px 30px rgba(0,0,0,0.18);
+    border:8px solid #16181C;
+    display:flex;
+    flex-direction:column;
+  }
+  .label{
+    text-align:center;
+    font-size:13px;
+    color:#666;
+    margin-bottom:10px;
+    font-weight:600;
+    font-family:Arial, sans-serif;
+  }
+  .statusbar{
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 22px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    flex-shrink:0;
+  }
+  .screen-content{
+    flex:1;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  .topbar{
+    padding:14px 20px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-shrink:0;
+  }
+  .topbar h1{
+    font-size:18px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-0.2px;
+  }
+  .back{
+    width:32px;height:32px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    color:var(--ink);
+  }
+  .scroll-area{
+    flex:1;
+    overflow-y:auto;
+    padding:0 20px 20px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:100px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.3px;
+  }
+  .pill-teal{background:var(--teal-soft); color:var(--teal-deep);}
+  .pill-amber{background:var(--amber-soft); color:var(--amber);}
+  .pill-rose{background:var(--rose-soft); color:var(--rose);}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:14px;
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:center;
+    background:var(--teal-deep);
+    color:#fff;
+    font-weight:700;
+    font-size:15px;
+    padding:16px;
+    border-radius:14px;
+    letter-spacing:0.2px;
+  }
+  .btn-outline{
+    background:transparent;
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-soft{
+    background:var(--teal-soft);
+    color:var(--teal-deep);
+  }
+  .input{
+    background:#F2F1EC;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .logo-mark{
+    width:38px;height:38px;
+    background:var(--teal-deep);
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:16px;
+  }
+  .bottomnav{
+    height:74px;
+    border-top:1px solid var(--line);
+    background:var(--card);
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    flex-shrink:0;
+    padding-bottom:8px;
+  }
+  .navitem{
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-size:10px;font-weight:600;color:#A0A0A0;
+  }
+  .navitem.active{color:var(--teal-deep);}
+  .navicon{font-size:18px;}
+  .divider{height:1px;background:var(--line);margin:14px 0;}
+  .small{font-size:12px; color:var(--ink-soft);}
+  .row{display:flex; justify-content:space-between; align-items:center;}
+  .big-amount{font-size:34px; font-weight:800; color:var(--ink); letter-spacing:-1px;}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,#2C5F8A,#0E6B5C);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:14px;
+  }
+  ul.checklist{list-style:none; padding:0;}
+  ul.checklist li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:13px; color:var(--ink-soft); margin-bottom:10px; line-height:1.4;
+  }
+  .check{
+    width:18px;height:18px;border-radius:50%;
+    background:var(--teal-soft); color:var(--teal-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px; flex-shrink:0; margin-top:1px;
+  }
+  .progress-track{
+    height:6px; background:#E6E4DD; border-radius:3px; overflow:hidden;
+  }
+  .progress-fill{height:100%; background:var(--teal-deep); border-radius:3px;}
+  .timeline-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--teal-deep); flex-shrink:0; margin-top:4px;
+  }
+  .timeline-dot.pending{background:#D8D6CE;}
+  .timeline-line{
+    width:2px; background:var(--line); flex:1; margin:2px 0;
+  }
+  .icon-circle{
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px; flex-shrink:0;
+  }
+  .center-col{display:flex; flex-direction:column; align-items:center; text-align:center;}
+</style>
+</head>
+<body>
+<div class="grid">
+
+<!-- SCREEN 1: SPLASH -->
+<div>
+  <div class="label">01 · Splash</div>
+  <div class="phone" style="background:var(--teal-deep);">
+    <div class="statusbar" style="color:#fff;"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content center-col" style="justify-content:center; gap:18px;">
+      <div style="width:84px;height:84px;background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:var(--teal-deep);">F</div>
+      <div style="color:#fff; font-size:26px; font-weight:800; letter-spacing:-0.5px;">FlowPay</div>
+      <div style="color:#BFE3DA; font-size:13px; font-weight:500;">Get paid. Stay compliant. Move on.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: ONBOARDING 1 -->
+<div>
+  <div class="label">02 · Onboarding — Get Paid</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content" style="padding:30px 24px; justify-content:space-between;">
+      <div></div>
+      <div class="center-col" style="gap:18px;">
+        <div style="width:200px;height:200px;background:var(--teal-soft);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:64px;">💸</div>
+        <div style="font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-0.3px;">Get paid at the<br/>real exchange rate</div>
+        <div class="small">No FX markup. No PayPal cuts.<br/>Money lands in your account in hours, not weeks.</div>
+      </div>
+      <div>
+        <div class="row" style="margin-bottom:18px;">
+          <div style="display:flex; gap:6px;">
+            <div style="width:22px;height:6px;border-radius:3px;background:var(--teal-deep);"></div>
+            <div style="width:6px;height:6px;border-radius:3px;background:var(--line);"></div>
+            <div style="width:6px;height:6px;border-radius:3px;background:var(--line);"></div>
+          </div>
+          <div class="small" style="font-weight:700;">Skip</div>
+        </div>
+        <div class="btn">Next</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: ONBOARDING 2 -->
+<div>
+  <div class="label">03 · Onboarding — Compliance</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content" style="padding:30px 24px; justify-content:space-between;">
+      <div></div>
+      <div class="center-col" style="gap:18px;">
+        <div style="width:200px;height:200px;background:var(--amber-soft);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:64px;">🛡️</div>
+        <div style="font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-0.3px;">We handle the<br/>paperwork too</div>
+        <div class="small">LUT renewals, FIRA, GST pre-fill, advance tax —<br/>tracked automatically. No CA needed.</div>
+      </div>
+      <div>
+        <div class="row" style="margin-bottom:18px;">
+          <div style="display:flex; gap:6px;">
+            <div style="width:6px;height:6px;border-radius:3px;background:var(--line);"></div>
+            <div style="width:22px;height:6px;border-radius:3px;background:var(--teal-deep);"></div>
+            <div style="width:6px;height:6px;border-radius:3px;background:var(--line);"></div>
+          </div>
+          <div class="small" style="font-weight:700;">Skip</div>
+        </div>
+        <div class="btn">Next</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4: SIGN UP -->
+<div>
+  <div class="label">04 · Sign Up</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><div></div></div>
+    <div class="screen-content" style="padding:0 24px;">
+      <div style="margin:10px 0 26px;">
+        <div style="font-size:24px;font-weight:800;color:var(--ink);">Let's get you set up</div>
+        <div class="small" style="margin-top:6px;">Takes about 3 minutes</div>
+      </div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">Mobile number</div>
+      <div class="input">+91 98765 43210</div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">Email address</div>
+      <div class="input">arjun.mehta@gmail.com</div>
+      <div style="flex:1;"></div>
+      <div class="small" style="margin-bottom:16px;">By continuing, you agree to FlowPay's Terms & Privacy Policy</div>
+      <div class="btn" style="margin-bottom:24px;">Send OTP</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 5: KYC ENTRY -->
+<div>
+  <div class="label">05 · KYC — PAN &amp; Aadhaar</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><div class="small" style="font-weight:700;">Step 2 of 3</div></div>
+    <div class="screen-content" style="padding:0 24px;">
+      <div style="margin:10px 0 22px;">
+        <div style="font-size:22px;font-weight:800;color:var(--ink);">Verify your identity</div>
+        <div class="small" style="margin-top:6px;">Required by RBI to enable cross-border payments</div>
+      </div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">PAN number</div>
+      <div class="input">ABCDE1234F</div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">Aadhaar number</div>
+      <div class="input">XXXX XXXX 4521</div>
+      <div class="card" style="background:var(--teal-soft); border:none; display:flex; gap:10px; align-items:flex-start;">
+        <span style="font-size:16px;">🔒</span>
+        <div class="small" style="color:var(--teal-deep);">Your data is encrypted and used only for RBI-mandated KYC. We never store your Aadhaar PDF.</div>
+      </div>
+      <div style="flex:1;"></div>
+      <div class="btn" style="margin-bottom:24px;">Verify &amp; Continue</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 6: KYC IN PROGRESS -->
+<div>
+  <div class="label">06 · KYC — Verifying</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content center-col" style="justify-content:center; gap:24px; padding:0 30px;">
+      <div style="width:90px;height:90px;border-radius:50%;border:6px solid var(--teal-soft); border-top-color:var(--teal-deep); "></div>
+      <div style="font-size:20px;font-weight:800;color:var(--ink);">Verifying your details</div>
+      <div class="small">This usually takes under a minute. We're confirming your PAN and Aadhaar with the relevant authorities.</div>
+      <div class="card" style="width:100%; text-align:left;">
+        <ul class="checklist" style="margin:0;">
+          <li><span class="check">✓</span>PAN validated</li>
+          <li><span class="check">✓</span>Aadhaar e-KYC matched</li>
+          <li><span class="check" style="background:#EFEEE8; color:#999;">···</span>Setting up your RBI-linked account</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 7: BANK LINKING -->
+<div>
+  <div class="label">07 · Link Bank Account</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><div class="small" style="font-weight:700;">Step 3 of 3</div></div>
+    <div class="screen-content" style="padding:0 24px;">
+      <div style="margin:10px 0 20px;">
+        <div style="font-size:22px;font-weight:800;color:var(--ink);">Where should we send your INR?</div>
+        <div class="small" style="margin-top:6px;">Add the account you want payouts in</div>
+      </div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">Account holder name</div>
+      <div class="input">Arjun Mehta</div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">Account number</div>
+      <div class="input">•••• •••• 7724</div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">IFSC code</div>
+      <div class="input">HDFC0001234</div>
+      <div style="flex:1;"></div>
+      <div class="btn" style="margin-bottom:24px;">Link Account</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 8: HOME DASHBOARD -->
+<div>
+  <div class="label">08 · Home Dashboard</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="logo-mark">F</div>
+        <div style="font-weight:800; font-size:16px;">FlowPay</div>
+      </div>
+      <div class="avatar">AM</div>
+    </div>
+    <div class="scroll-area">
+      <div class="small" style="margin-top:4px;">Total balance</div>
+      <div class="big-amount">₹2,84,650</div>
+      <div class="small" style="color:var(--teal-deep); font-weight:700; margin-bottom:18px;">↑ ₹68,200 this month</div>
+      <div style="display:flex; gap:10px; margin-bottom:18px;">
+        <div class="btn" style="flex:1; padding:13px; font-size:13px;">+ Get paid</div>
+        <div class="btn btn-outline" style="flex:1; padding:13px; font-size:13px;">Withdraw</div>
+      </div>
+      <div class="card" style="background:var(--amber-soft); border:none;">
+        <div class="row">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span style="font-size:18px;">⏰</span>
+            <div>
+              <div style="font-weight:700; font-size:13px; color:var(--ink);">LUT renewal due in 12 days</div>
+              <div class="small">Avoid paying IGST upfront on exports</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="font-weight:700; font-size:14px; margin:16px 0 10px;">Recent activity</div>
+      <div class="card" style="padding:14px;">
+        <div class="row">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div class="icon-circle" style="background:var(--teal-soft);">💵</div>
+            <div>
+              <div style="font-weight:700; font-size:13px;">Webflow Inc.</div>
+              <div class="small">FIRA generated · 2h ago</div>
+            </div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:var(--teal-deep);">+₹84,200</div>
+        </div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div class="icon-circle" style="background:var(--blue); opacity:0.12;">📄</div>
+            <div>
+              <div style="font-weight:700; font-size:13px;">GST return pre-filled</div>
+              <div class="small">Review before 20th · Q2 FY26</div>
+            </div>
+          </div>
+          <span class="pill pill-amber">Action</span>
+        </div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="navitem active"><span class="navicon">⌂</span>Home</div>
+      <div class="navitem"><span class="navicon">↗</span>Payments</div>
+      <div class="navitem"><span class="navicon">🛡</span>Compliance</div>
+      <div class="navitem"><span class="navicon">☰</span>Statements</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 9: GENERATE PAYMENT LINK -->
+<div>
+  <div class="label">09 · Generate Payment Link</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><h1>Get paid</h1><div></div></div>
+    <div class="screen-content" style="padding:0 24px;">
+      <div class="small" style="font-weight:700; margin:6px 0 6px;">Client name</div>
+      <div class="input">Webflow Inc.</div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">Amount</div>
+      <div class="input" style="display:flex; align-items:center; gap:8px; font-size:20px; font-weight:800; color:var(--ink);">
+        <span class="small" style="font-size:16px; font-weight:700;">USD</span> 1,200.00
+      </div>
+      <div class="small" style="font-weight:700; margin-bottom:6px;">What's this for?</div>
+      <div class="input">UI design — Sprint 14</div>
+      <div class="card" style="background:var(--teal-soft); border:none;">
+        <div class="row" style="margin-bottom:8px;"><span class="small">You'll receive (approx.)</span><span style="font-weight:800; color:var(--teal-deep);">₹1,00,440</span></div>
+        <div class="row"><span class="small">FlowPay fee</span><span class="small" style="font-weight:700;">0.5% · ₹502</span></div>
+      </div>
+      <div style="flex:1;"></div>
+      <div class="btn" style="margin-bottom:24px;">Create Payment Link</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 10: CLIENT-FACING PORTAL -->
+<div>
+  <div class="label">10 · Foreign Client Payment Portal</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content" style="padding:24px;">
+      <div class="row" style="margin-bottom:20px;">
+        <div class="logo-mark">F</div>
+        <span class="pill pill-teal">Secure payment</span>
+      </div>
+      <div class="card">
+        <div class="small">Payment to</div>
+        <div style="font-weight:800; font-size:18px; margin:4px 0 14px;">Arjun Mehta</div>
+        <div class="divider"></div>
+        <div class="small">For</div>
+        <div style="font-weight:700; font-size:14px; margin:4px 0 14px;">UI design — Sprint 14</div>
+        <div class="divider"></div>
+        <div class="small">Amount due</div>
+        <div style="font-weight:800; font-size:30px; margin:4px 0;">$1,200.00</div>
+      </div>
+      <div class="small" style="font-weight:700; margin:18px 0 10px;">Pay with</div>
+      <div class="card" style="padding:14px; display:flex; align-items:center; gap:10px; border:2px solid var(--teal-deep);">
+        <span style="font-size:18px;">🏦</span><span style="font-weight:700; font-size:13px;">Bank transfer (ACH/Wire)</span>
+      </div>
+      <div class="card" style="padding:14px; display:flex; align-items:center; gap:10px;">
+        <span style="font-size:18px;">💳</span><span style="font-weight:700; font-size:13px;">Debit / Credit card</span>
+      </div>
+      <div style="flex:1;"></div>
+      <div class="small" style="text-align:center; margin-bottom:10px;">Routing handled automatically — no purpose codes to fill</div>
+      <div class="btn" style="margin-bottom:10px;">Pay $1,200.00</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 11: PAYMENT RECEIVED / FX BREAKDOWN -->
+<div>
+  <div class="label">11 · Payment Received — FX Breakdown</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content center-col" style="padding:30px 24px; justify-content:flex-start; gap:6px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:28px;">✓</div>
+      <div style="font-size:18px; font-weight:800; margin-top:10px;">Payment received</div>
+      <div class="big-amount" style="margin:8px 0 4px;">₹1,00,440</div>
+      <div class="small">from Webflow Inc. · just now</div>
+      <div class="card" style="width:100%; text-align:left; margin-top:20px;">
+        <div class="row" style="margin-bottom:10px;"><span class="small">Invoice amount</span><span style="font-weight:700; font-size:13px;">$1,200.00</span></div>
+        <div class="row" style="margin-bottom:10px;"><span class="small">Interbank rate</span><span style="font-weight:700; font-size:13px;">₹83.78</span></div>
+        <div class="row" style="margin-bottom:10px;"><span class="small">FlowPay rate</span><span style="font-weight:700; font-size:13px; color:var(--teal-deep);">₹83.78</span></div>
+        <div class="divider"></div>
+        <div class="row" style="margin-bottom:10px;"><span class="small">FlowPay fee (0.5%)</span><span style="font-weight:700; font-size:13px;">−₹502</span></div>
+        <div class="row"><span style="font-weight:800; font-size:14px;">You received</span><span style="font-weight:800; font-size:14px; color:var(--teal-deep);">₹1,00,440</span></div>
+      </div>
+      <div class="card" style="width:100%; background:var(--teal-soft); border:none; margin-top:4px;">
+        <div class="small" style="color:var(--teal-deep); font-weight:700;">You saved ~₹3,800 vs. PayPal's typical markup</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 12: TRANSACTION DETAIL / FIRA STATUS -->
+<div>
+  <div class="label">12 · Transaction Detail — FIRA Status</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><h1>Transaction</h1><div style="font-size:18px;">⋯</div></div>
+    <div class="scroll-area">
+      <div class="card">
+        <div class="row" style="margin-bottom:10px;"><span class="small">Client</span><span style="font-weight:700; font-size:13px;">Webflow Inc.</span></div>
+        <div class="row" style="margin-bottom:10px;"><span class="small">Amount</span><span style="font-weight:700; font-size:13px;">₹1,00,440</span></div>
+        <div class="row" style="margin-bottom:10px;"><span class="small">Purpose code</span><span style="font-weight:700; font-size:13px;">P0802 — Software services</span></div>
+        <div class="row"><span class="small">Date</span><span style="font-weight:700; font-size:13px;">22 Jun 2026</span></div>
+      </div>
+      <div style="font-weight:700; font-size:14px; margin:18px 0 12px;">Compliance status</div>
+      <div style="display:flex; gap:12px;">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line" style="height:36px;"></div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-line" style="height:36px;"></div>
+          <div class="timeline-dot pending"></div>
+        </div>
+        <div style="flex:1; padding-bottom:4px;">
+          <div style="font-weight:700; font-size:13px;">Payment settled</div>
+          <div class="small" style="margin-bottom:24px;">FX converted at interbank rate</div>
+          <div style="font-weight:700; font-size:13px;">FIRA generated</div>
+          <div class="small" style="margin-bottom:24px;">Ready for GST refund filing</div>
+          <div style="font-weight:700; font-size:13px; color:#999;">e-BRC submission</div>
+          <div class="small">Auto-files with next EDPMS batch</div>
+        </div>
+      </div>
+      <div class="btn btn-soft" style="margin-top:10px;">Download FIRA (PDF)</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 13: FIRA CONFIRMATION -->
+<div>
+  <div class="label">13 · FIRA Auto-Generated</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content center-col" style="justify-content:center; gap:16px; padding:0 30px;">
+      <div style="width:80px;height:80px;border-radius:50%;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:34px;">📄</div>
+      <div style="font-size:20px;font-weight:800;color:var(--ink);">FIRA is ready</div>
+      <div class="small">Your Foreign Inward Remittance Advice for the Webflow Inc. payment has been generated automatically — no request needed.</div>
+      <div class="card" style="width:100%; text-align:left;">
+        <div class="row" style="margin-bottom:8px;"><span class="small">Certificate no.</span><span style="font-weight:700; font-size:12px;">FIRA-2026-88213</span></div>
+        <div class="row"><span class="small">Use for</span><span style="font-weight:700; font-size:12px;">GST LUT export refund claim</span></div>
+      </div>
+      <div class="btn" style="width:100%;">Download PDF</div>
+      <div class="btn btn-outline" style="width:100%;">Share with CA</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 14: COMPLIANCE HUB -->
+<div>
+  <div class="label">14 · Compliance Hub</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><h1>Compliance</h1><span class="pill pill-amber">2 due</span></div>
+    <div class="scroll-area">
+      <div class="card" style="border-left:4px solid var(--amber);">
+        <div class="row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">LUT Renewal</div>
+            <div class="small" style="margin-top:2px;">Due in 12 days · FY 2026-27</div>
+          </div>
+          <span style="font-size:20px;">🔔</span>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--amber);">
+        <div class="row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">GST Return — GSTR-1</div>
+            <div class="small" style="margin-top:2px;">Pre-filled · review before 20 Jun</div>
+          </div>
+          <span style="font-size:20px;">📋</span>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal-deep);">
+        <div class="row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">Advance Tax — Q2 estimate</div>
+            <div class="small" style="margin-top:2px;">₹18,400 estimated · due 15 Sep</div>
+          </div>
+          <span style="font-size:20px;">🧮</span>
+        </div>
+      </div>
+      <div class="card" style="opacity:0.7;">
+        <div class="row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">e-BRC filings</div>
+            <div class="small" style="margin-top:2px;">8 of 8 filed this quarter</div>
+          </div>
+          <span style="font-size:18px; color:var(--teal-deep);">✓</span>
+        </div>
+      </div>
+      <div style="font-weight:700; font-size:14px; margin:16px 0 10px;">GST threshold tracker</div>
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;"><span class="small">FY26 export income</span><span style="font-weight:700; font-size:13px;">₹14.2L / ₹20L</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:71%;"></div></div>
+        <div class="small" style="margin-top:8px;">You'll cross the GST registration threshold in ~2 months at current pace</div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="navitem"><span class="navicon">⌂</span>Home</div>
+      <div class="navitem"><span class="navicon">↗</span>Payments</div>
+      <div class="navitem active"><span class="navicon">🛡</span>Compliance</div>
+      <div class="navitem"><span class="navicon">☰</span>Statements</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 15: LUT RENEWAL ALERT -->
+<div>
+  <div class="label">15 · LUT Renewal Flow</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><h1>LUT Renewal</h1><div></div></div>
+    <div class="screen-content" style="padding:0 24px;">
+      <div class="card" style="background:var(--amber-soft); border:none; margin-top:8px;">
+        <div style="font-weight:700; font-size:14px; color:var(--amber); margin-bottom:6px;">Why this matters</div>
+        <div class="small">Without a valid LUT, you'll be charged 18% IGST upfront on every export invoice — refundable later, but it locks up your cash flow for months.</div>
+      </div>
+      <div style="font-weight:700; font-size:14px; margin:18px 0 10px;">What we'll auto-fill</div>
+      <ul class="checklist">
+        <li><span class="check">✓</span>GSTIN &amp; business details from your profile</li>
+        <li><span class="check">✓</span>Self-declaration of export turnover (from FlowPay transaction history)</li>
+        <li><span class="check">✓</span>Previous LUT reference number</li>
+      </ul>
+      <div class="card">
+        <div class="small">You'll review and e-sign on the GST portal — FlowPay prepares everything, you just approve.</div>
+      </div>
+      <div style="flex:1;"></div>
+      <div class="btn" style="margin-bottom:24px;">Prepare My LUT</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 16: GST RETURN PRE-FILL -->
+<div>
+  <div class="label">16 · GST Return Pre-fill Review</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><h1>GSTR-1 · Q2</h1><div></div></div>
+    <div class="scroll-area">
+      <div class="card" style="background:var(--teal-soft); border:none;">
+        <div class="small" style="color:var(--teal-deep); font-weight:700;">Pre-filled from 14 transactions this quarter. Just review and submit.</div>
+      </div>
+      <div style="font-weight:700; font-size:14px; margin:16px 0 10px;">Export invoices (Zero-rated)</div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small">Webflow Inc.</span><span style="font-weight:700; font-size:13px;">₹1,00,440</span></div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small">Notion Labs</span><span style="font-weight:700; font-size:13px;">₹2,42,800</span></div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small">+ 12 more transactions</span><span class="small" style="font-weight:700;">View all</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row" style="margin-bottom:10px;"><span style="font-weight:700; font-size:14px;">Total export turnover</span><span style="font-weight:800; font-size:16px;">₹14,20,600</span></div>
+      <div class="row"><span class="small">Tax liability</span><span style="font-weight:700; font-size:13px; color:var(--teal-deep);">₹0 (zero-rated, LUT active)</span></div>
+      <div class="btn" style="margin-top:18px; margin-bottom:14px;">Submit to GST Portal</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 17: ADVANCE TAX ESTIMATE -->
+<div>
+  <div class="label">17 · Advance Tax Estimate</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><div class="back">←</div><h1>Advance Tax</h1><div></div></div>
+    <div class="screen-content" style="padding:0 24px;">
+      <div class="small" style="margin:10px 0 4px;">Q2 FY 2026-27 estimate</div>
+      <div class="big-amount" style="margin-bottom:4px;">₹18,400</div>
+      <div class="small" style="color:var(--amber); font-weight:700;">Due by 15 September</div>
+      <div class="card" style="margin-top:18px;">
+        <div style="font-weight:700; font-size:13px; margin-bottom:10px;">How we calculated this</div>
+        <div class="row" style="margin-bottom:8px;"><span class="small">Income so far (Apr–Jun)</span><span style="font-weight:700; font-size:13px;">₹4,40,200</span></div>
+        <div class="row" style="margin-bottom:8px;"><span class="small">Projected annual income</span><span style="font-weight:700; font-size:13px;">₹17,60,800</span></div>
+        <div class="row" style="margin-bottom:8px;"><span class="small">Eligible deductions (80C, etc.)</span><span style="font-weight:700; font-size:13px;">−₹1,50,000</span></div>
+        <div class="divider"></div>
+        <div class="row"><span class="small">Estimated tax @ slab rate</span><span style="font-weight:700; font-size:13px;">₹73,600/yr</span></div>
+      </div>
+      <div class="card" style="background:var(--teal-soft); border:none;">
+        <div class="small" style="color:var(--teal-deep);">Set aside automatically — we can transfer 15% of every payment into a tax reserve so this never surprises you.</div>
+      </div>
+      <div style="flex:1;"></div>
+      <div class="btn" style="margin-bottom:24px;">Set Up Auto-Reserve</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 18: E-BRC CONFIRMATION -->
+<div>
+  <div class="label">18 · e-BRC Auto-Filed</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="screen-content center-col" style="justify-content:center; gap:16px; padding:0 30px;">
+      <div style="width:80px;height:80px;border-radius:50%;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:34px;">✅</div>
+      <div style="font-size:20px;font-weight:800;color:var(--ink);">e-BRC filed</div>
+      <div class="small">Your electronic Bank Realisation Certificate for this quarter has been submitted to EDPMS — required to claim your export incentives (RoDTEP).</div>
+      <div class="card" style="width:100%; text-align:left;">
+        <div class="row" style="margin-bottom:8px;"><span class="small">Period</span><span style="font-weight:700; font-size:12px;">Q2 FY 2026-27</span></div>
+        <div class="row" style="margin-bottom:8px;"><span class="small">Invoices covered</span><span style="font-weight:700; font-size:12px;">14</span></div>
+        <div class="row"><span class="small">RoDTEP eligible</span><span style="font-weight:700; font-size:12px; color:var(--teal-deep);">₹4,260</span></div>
+      </div>
+      <div class="btn" style="width:100%;">View Certificate</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 19: STATEMENTS / HISTORY -->
+<div>
+  <div class="label">19 · Transaction History &amp; Statements</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><h1>Statements</h1><span style="font-size:18px;">⤓</span></div>
+    <div class="scroll-area">
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <span class="pill pill-teal">This quarter</span>
+        <span class="pill" style="background:#F2F1EC; color:#888;">All time</span>
+        <span class="pill" style="background:#F2F1EC; color:#888;">By client</span>
+      </div>
+      <div class="small" style="font-weight:700; margin-bottom:10px;">22 June</div>
+      <div class="card" style="padding:14px;">
+        <div class="row">
+          <div><div style="font-weight:700; font-size:13px;">Webflow Inc.</div><div class="small">FIRA · 0823AM</div></div>
+          <div style="font-weight:700; color:var(--teal-deep);">+₹1,00,440</div>
+        </div>
+      </div>
+      <div class="small" style="font-weight:700; margin:14px 0 10px;">18 June</div>
+      <div class="card" style="padding:14px;">
+        <div class="row">
+          <div><div style="font-weight:700; font-size:13px;">Notion Labs</div><div class="small">FIRA · 0245PM</div></div>
+          <div style="font-weight:700; color:var(--teal-deep);">+₹2,42,800</div>
+        </div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row">
+          <div><div style="font-weight:700; font-size:13px;">Tax reserve transfer</div><div class="small">Auto-deducted · 15%</div></div>
+          <div style="font-weight:700; color:var(--rose);">−₹36,420</div>
+        </div>
+      </div>
+      <div class="small" style="font-weight:700; margin:14px 0 10px;">11 June</div>
+      <div class="card" style="padding:14px;">
+        <div class="row">
+          <div><div style="font-weight:700; font-size:13px;">Stripe (via Acme Co.)</div><div class="small">FIRA · 1110AM</div></div>
+          <div style="font-weight:700; color:var(--teal-deep);">+₹64,120</div>
+        </div>
+      </div>
+      <div class="btn btn-soft" style="margin-top:6px;">Export CA-ready Statement (PDF)</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 20: PROFILE / SETTINGS -->
+<div>
+  <div class="label">20 · Profile &amp; Settings</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● 5G 100%</span></div>
+    <div class="topbar"><h1>Profile</h1><div></div></div>
+    <div class="scroll-area">
+      <div class="center-col" style="margin:6px 0 20px; gap:8px;">
+        <div class="avatar" style="width:64px;height:64px;font-size:22px;">AM</div>
+        <div style="font-weight:800; font-size:16px;">Arjun Mehta</div>
+        <span class="pill pill-teal">KYC Verified</span>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small" style="font-weight:700;">GSTIN</span><span class="small">27ABCDE1234F1Z5</span></div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small" style="font-weight:700;">PAN</span><span class="small">ABCDE1234F</span></div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small" style="font-weight:700;">Linked bank account</span><span class="small">HDFC •••• 7724</span></div>
+      </div>
+      <div style="font-weight:700; font-size:14px; margin:16px 0 10px;">Preferences</div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small" style="font-weight:700;">Auto tax reserve</span><span style="font-weight:700; color:var(--teal-deep); font-size:13px;">15% · On</span></div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small" style="font-weight:700;">Compliance reminders</span><span style="font-weight:700; color:var(--teal-deep); font-size:13px;">On</span></div>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="row"><span class="small" style="font-weight:700;">Connect your CA</span><span class="small" style="font-weight:700;">Add →</span></div>
+      </div>
+      <div class="small" style="text-align:center; margin-top:16px; color:#AAA;">FlowPay v1.0 · RBI PA-CB Licensed</div>
+    </div>
+    <div class="bottomnav">
+      <div class="navitem"><span class="navicon">⌂</span>Home</div>
+      <div class="navitem"><span class="navicon">↗</span>Payments</div>
+      <div class="navitem"><span class="navicon">🛡</span>Compliance</div>
+      <div class="navitem"><span class="navicon">☰</span>Statements</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
